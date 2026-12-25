@@ -1,13 +1,5 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package model;
 
-/**
- *
- * @author acer
- */
 public class WorkOrder {
 
     private String id;
@@ -19,10 +11,10 @@ public class WorkOrder {
     public WorkOrder() {
     }
 
-    public WorkOrder(String id, String pelanggan, String status, String barang, double biaya) {
+    public WorkOrder(String id, String pelanggan, String barang, String status, double biaya) {
         this.id = id;
-        this.barang = barang;
         this.pelanggan = pelanggan;
+        this.barang = barang;
         this.status = status;
         this.biaya = biaya;
     }
@@ -66,5 +58,4 @@ public class WorkOrder {
     public void setBiaya(double biaya) {
         this.biaya = biaya;
     }
-
 }

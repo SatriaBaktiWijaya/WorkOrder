@@ -1,24 +1,13 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
-
-/**
- *
- * @author acer
- */
+import api.WorkOrderApiRepository;
 import controller.WorkOrderController;
-import database.Database;
-import database.IDatabase;
 import repository.IWorkOrderRepository;
-import repository.WorkOrderRepository;
 import view.WorkOrderView;
 
 import javax.swing.*;
-import java.awt.event.WindowAdapter;
-import java.awt.event.WindowEvent;
 
 public class Main {
+
+    private static final String BACKEND_URL = "http://localhost:8080";
 
     public static void main(String[] args) {
         try {
@@ -27,18 +16,9 @@ public class Main {
         }
 
         SwingUtilities.invokeLater(() -> {
-            IDatabase database = new Database();
-            IWorkOrderRepository repository = new WorkOrderRepository(database);
+            IWorkOrderRepository repository = new WorkOrderApiRepository(BACKEND_URL);
             WorkOrderView view = new WorkOrderView();
             new WorkOrderController(view, repository);
-
-            view.addWindowListener(new WindowAdapter() {
-                @Override
-                public void windowClosing(WindowEvent e) {
-                    database.closeConnection();
-                }
-            });
-
             view.setVisible(true);
         });
     }

@@ -8,6 +8,7 @@ package view;
  *
  * @author acer
  */
+import model.UserSession;
 import javax.swing.*;
 import javax.swing.table.DefaultTableModel;
 import java.awt.*;
@@ -118,6 +119,17 @@ public class WorkOrderView extends JFrame {
         panelSouth.add(btnRefresh);
 
         add(panelSouth, BorderLayout.SOUTH);
+    }
+
+    public void applyUserSession(UserSession session) {
+        if (session == null) {
+            return;
+        }
+        setTitle("PT Alexander Cipta Karya - Work Order [" + session.role() + ": " + session.fullName() + "]");
+        if (!session.isAdmin()) {
+            btnHapus.setEnabled(false);
+            btnHapus.setToolTipText("Akses terbatas: hanya ADMIN yang dapat menghapus Work Order (NFR-003)");
+        }
     }
 
     public String getId() {

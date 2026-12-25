@@ -1,6 +1,8 @@
+import api.AuthApiClient;
 import api.WorkOrderApiRepository;
 import controller.WorkOrderController;
-import repository.IWorkOrderRepository;
+import model.UserSession;
+import view.LoginDialog;
 import view.WorkOrderView;
 
 import javax.swing.*;
@@ -16,8 +18,20 @@ public class Main {
         }
 
         SwingUtilities.invokeLater(() -> {
-            IWorkOrderRepository repository = new WorkOrderApiRepository(BACKEND_URL);
+            AuthApiClient authClient = new AuthApiClient(BACKEND_URL);
+            LoginDialog loginDialog = new LoginDialog(null, authClient);
+            UserSession session = loginDialog.showDialog();
+
+            if (session == null) {
+                System.exit(0);
+                return;
+            }
+
+            WorkOrderApiRepository repository = new WorkOrderApiRepository(BACKEND_URL);
+            repository.setUserRole(session.role());
+
             WorkOrderView view = new WorkOrderView();
+            view.applyUserSession(session);
             new WorkOrderController(view, repository);
             view.setVisible(true);
         });
